@@ -17,7 +17,7 @@ final class RemotePlacesService: PlacesService {
   private let client: HTTPClient
 
   enum Error: Swift.Error {
-    case connectivity
+    case invalidStatusCode
     case invalidData
   }
 
@@ -27,7 +27,7 @@ final class RemotePlacesService: PlacesService {
   }
 
   func loadPlaces() async throws -> Result {
-    var queryItems: [URLQueryItem] = [
+    let queryItems: [URLQueryItem] = [
       .init(name: "sw_corner", value: "-84.540499,39.079888"),
       .init(name: "ne_corner", value: "-84.494260,39.113254"),
       .init(name: "page_size", value: "50")
@@ -49,10 +49,9 @@ final class RemotePlacesService: PlacesService {
 
 private extension RemotePlacesService {
   static func map(_ data: Data, response: HTTPURLResponse) throws -> [RemotePlace] {
-    guard response.statusCode == 200,
-          let root = try? JSONDecoder().decode(Root.self, from: data) else {
-      throw Error.invalidData
-    }
+
+    guard response.statusCode == 200 else { throw Error.invalidStatusCode }
+    guard let root = try? JSONDecoder().decode(Root.self, from: data) else { throw Error.invalidData }
 
     return root.places
   }
@@ -66,6 +65,7 @@ private extension Array where Element == RemotePlace {
         name: $0.name,
         imageURL: $0.imageURL,
         rating: $0.rating,
+        categoryName: $0.categoryName,
         location: .init(latitude: $0.location[0], longitude: $0.location[1])
       )
     }
