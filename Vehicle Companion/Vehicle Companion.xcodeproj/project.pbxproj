@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		445FFCCE2E76FA53003ADC40 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 445FFCCD2E76FA53003ADC40 /* Alamofire */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		445FFC9D2E76F6D4003ADC40 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -39,6 +43,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				445FFCCE2E76FA53003ADC40 /* Alamofire in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -90,6 +95,7 @@
 			);
 			name = "Vehicle Companion";
 			packageProductDependencies = (
+				445FFCCD2E76FA53003ADC40 /* Alamofire */,
 			);
 			productName = "Vehicle Companion";
 			productReference = 445FFC8C2E76F6D3003ADC40 /* Vehicle Companion.app */;
@@ -146,6 +152,9 @@
 			);
 			mainGroup = 445FFC832E76F6D2003ADC40;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				445FFCCC2E76FA53003ADC40 /* XCRemoteSwiftPackageReference "Alamofire" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 445FFC8D2E76F6D3003ADC40 /* Products */;
 			projectDirPath = "";
@@ -448,6 +457,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		445FFCCC2E76FA53003ADC40 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.10.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		445FFCCD2E76FA53003ADC40 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 445FFCCC2E76FA53003ADC40 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 445FFC842E76F6D2003ADC40 /* Project object */;
 }
