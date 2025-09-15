@@ -6,13 +6,33 @@
 //
 
 import Foundation
+import SwiftData
 
-struct Vehicle {
-  let id: UUID
-  let nickName: String
-  let make: String
-  let model: String
-  let year: UInt
-  let vin: String
-  let fuelType: String
+@Model
+class Vehicle {
+  @Attribute(.unique) var id: UUID
+  var nickName: String
+  var make: String
+  var model: String
+  var year: UInt
+  var vin: String
+  var fuelType: String
+
+  init(
+    id: UUID,
+    nickName: String,
+    make: String,
+    model: String,
+    year: UInt,
+    vin: String,
+    fuelType: String
+  ) {
+    self.id = id
+    self.nickName = nickName
+    self.make = make
+    self.model = model
+    self.year = year
+    self.vin = vin
+    self.fuelType = fuelType
+  }
 }
