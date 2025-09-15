@@ -9,7 +9,7 @@ import SwiftUI
 
 struct PlacesListView: View {
 
-  var viewModel: PlacesListView.ViewModel
+  private let viewModel: PlacesListView.ViewModel
 
   init(viewModel: PlacesListView.ViewModel) {
     self.viewModel = viewModel
