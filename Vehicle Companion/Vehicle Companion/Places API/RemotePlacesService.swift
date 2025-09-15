@@ -64,7 +64,7 @@ private extension Array where Element == RemotePlace {
         id: $0.id,
         name: $0.name,
         imageURL: $0.imageURL,
-        rating: $0.rating,
+        rating: $0.rating ?? 0.0,
         categoryName: $0.categoryName,
         location: .init(latitude: $0.location[0], longitude: $0.location[1])
       )
@@ -85,7 +85,7 @@ private struct RemotePlace: Decodable {
   let name: String
   let imageURL: URL
   let categoryName: String
-  let rating: Float
+  let rating: Float?
   let location: [Double]
 
   enum CodingKeys: String, CodingKey {
