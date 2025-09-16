@@ -13,20 +13,30 @@ extension PlacesListView {
   @MainActor
   final class ViewModel {
 
+    enum ViewState {
+      case initial
+      case loading
+      case loaded(isEmpty: Bool)
+      case error(Error)
+    }
+
     private let placesService: PlacesService
 
     private(set) var places: [PlacePresentationModel] = []
+    private(set) var viewState: ViewState = .initial
 
     init(placesService: PlacesService) {
       self.placesService = placesService
     }
 
     func loadPlaces() async {
+      viewState = .loading
       do {
         let places = try await placesService.loadPlaces()
         self.places = places.toPresentationModel()
+        viewState = .loaded(isEmpty: places.isEmpty)
       } catch {
-        print("")
+        viewState = .error(error)
       }
     }
   }

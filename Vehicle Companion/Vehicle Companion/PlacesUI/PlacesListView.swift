@@ -16,17 +16,74 @@ struct PlacesListView: View {
   }
 
   var body: some View {
-    List(viewModel.places, id: \.id) { place in
-      PlaceListRow(
-        iconURL: place.iconURL,
-        name: place.name,
-        categoryName: place.categoryName,
-        rating: place.rating
-      )
+    contenView()
+      .task {
+        await viewModel.loadPlaces()
+      }
+      .refreshable {
+        await viewModel.loadPlaces()
+      }
+  }
+
+  @ViewBuilder
+  private func contenView() -> some View {
+    switch viewModel.viewState {
+    case .initial:
+      EmptyView()
+    case .loading:
+      LoadingView()
+    case let .loaded(isEmpty):
+      if isEmpty {
+        EmptyListView()
+      } else {
+        List(viewModel.places, id: \.id) { place in
+          PlaceListRow(
+            iconURL: place.iconURL,
+            name: place.name,
+            categoryName: place.categoryName,
+            rating: place.rating
+          )
+        }
+        .listStyle(.plain)
+      }
+    case .error:
+      ErrorView()
     }
-    .listStyle(.plain)
-    .task {
-      await viewModel.loadPlaces()
+  }
+}
+
+private struct LoadingView: View {
+  var body: some View {
+    ProgressView()
+      .progressViewStyle(.circular)
+      .scaleEffect(2)
+  }
+}
+
+private struct EmptyListView: View {
+  var body: some View {
+    VStack {
+      Image(systemName: "mappin.and.ellipse")
+        .font(.system(size: 64))
+        .foregroundStyle(.gray)
+        .padding(.bottom, 16)
+      Text("No Places Found")
+        .font(.title)
+        .foregroundStyle(.gray)
+    }
+  }
+}
+
+private struct ErrorView: View {
+  var body: some View {
+    VStack {
+      Image(systemName: "exclamationmark.triangle")
+        .font(.system(size: 64))
+        .foregroundStyle(.yellow)
+        .padding(.bottom, 16)
+      Text("An error occurred while loading places.")
+        .font(.title)
+        .foregroundStyle(.gray)
     }
   }
 }
@@ -55,6 +112,7 @@ private struct PlaceListRow: View {
   }
 }
 
-  //#Preview {
-  //  PlacesListView()
-  //}
+//#Preview {
+//  PlacesListView()
+//}
+

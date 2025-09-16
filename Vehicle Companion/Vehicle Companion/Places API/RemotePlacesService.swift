@@ -16,9 +16,18 @@ final class RemotePlacesService: PlacesService {
   private let baseURL: URL
   private let client: HTTPClient
 
-  enum Error: Swift.Error {
+  enum Error: Swift.Error, LocalizedError {
     case invalidStatusCode
     case invalidData
+
+    public var errorDescription: String? {
+      switch self {
+      case .invalidStatusCode:
+        return "Operation failed due to invalid status code."
+      case .invalidData:
+        return "Data cannot be processed."
+      }
+    }
   }
 
   init(baseURL: URL, client: HTTPClient) {
