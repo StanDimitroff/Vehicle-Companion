@@ -16,13 +16,30 @@ struct PlacesListView: View {
   }
 
   var body: some View {
-    contenView()
-      .task {
-        await viewModel.loadPlaces()
+    NavigationStack {
+      List {
+        ForEach(viewModel.listPlaces, id: \.id) { place in
+          NavigationLink(value: viewModel.place(with: place.id)!) {
+            PlaceListRow(
+              iconURL: place.iconURL,
+              name: place.name,
+              categoryName: place.categoryName,
+              rating: place.rating
+            )
+          }
+        }
       }
+      .navigationDestination(for: Place.self) { place in
+        PlaceDetailsView(viewModel: .init(place: place))
+      }
+      .listStyle(.plain)
       .refreshable {
         await viewModel.loadPlaces()
       }
+      .task {
+        await viewModel.loadPlaces()
+      }
+    }
   }
 
   @ViewBuilder
@@ -30,33 +47,31 @@ struct PlacesListView: View {
     switch viewModel.viewState {
     case .initial:
       EmptyView()
-    case .loading:
-      LoadingView()
     case let .loaded(isEmpty):
       if isEmpty {
         EmptyListView()
       } else {
-        List(viewModel.places, id: \.id) { place in
-          PlaceListRow(
-            iconURL: place.iconURL,
-            name: place.name,
-            categoryName: place.categoryName,
-            rating: place.rating
-          )
+        List(viewModel.listPlaces, id: \.id) { place in
+          NavigationLink(value: viewModel.place(with: place.id)!) {
+            PlaceListRow(
+              iconURL: place.iconURL,
+              name: place.name,
+              categoryName: place.categoryName,
+              rating: place.rating
+            )
+          }
         }
         .listStyle(.plain)
+        .navigationDestination(for: Place.self) { place in
+          PlaceDetailsView(viewModel: .init(place: place))
+        }
+        .refreshable {
+          await viewModel.loadPlaces()
+        }
       }
     case .error:
       ErrorView()
     }
-  }
-}
-
-private struct LoadingView: View {
-  var body: some View {
-    ProgressView()
-      .progressViewStyle(.circular)
-      .scaleEffect(2)
   }
 }
 

@@ -11,7 +11,7 @@ final class RemotePlacesService: PlacesService {
 
   typealias Result = PlacesService.Result
 
-  static var namespace: String { "pois" }
+  static private var namespace: String { "pois" }
 
   private let baseURL: URL
   private let client: HTTPClient
@@ -73,6 +73,7 @@ private extension Array where Element == RemotePlace {
         id: $0.id,
         name: $0.name,
         imageURL: $0.imageURL,
+        browserURL: $0.browserURL,
         rating: $0.rating ?? 0.0,
         categoryName: $0.categoryName,
         location: .init(latitude: $0.location[0], longitude: $0.location[1])
@@ -93,6 +94,7 @@ private struct RemotePlace: Decodable {
   let id: Int
   let name: String
   let imageURL: URL
+  let browserURL: URL
   let categoryName: String
   let rating: Float?
   let location: [Double]
@@ -101,6 +103,7 @@ private struct RemotePlace: Decodable {
     case id
     case name
     case imageURL = "v_320x320_url"
+    case browserURL = "url"
     case categoryName = "primary_category_display_name"
     case rating
     case location = "loc"

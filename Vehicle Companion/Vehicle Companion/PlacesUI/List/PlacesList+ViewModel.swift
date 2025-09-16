@@ -10,19 +10,20 @@ import Foundation
 extension PlacesListView {
 
   @Observable
-  @MainActor
   final class ViewModel {
 
     enum ViewState {
       case initial
-      case loading
       case loaded(isEmpty: Bool)
       case error(Error)
     }
 
     private let placesService: PlacesService
 
-    private(set) var places: [PlacePresentationModel] = []
+    @ObservationIgnored
+    private var places: [Place] = []
+
+    private(set) var listPlaces: [PlacePresentationModel] = []
     private(set) var viewState: ViewState = .initial
 
     init(placesService: PlacesService) {
@@ -30,14 +31,18 @@ extension PlacesListView {
     }
 
     func loadPlaces() async {
-      viewState = .loading
       do {
         let places = try await placesService.loadPlaces()
-        self.places = places.toPresentationModel()
+        self.places = places
+        self.listPlaces = places.toPresentationModel()
         viewState = .loaded(isEmpty: places.isEmpty)
       } catch {
         viewState = .error(error)
       }
+    }
+
+    func place(with id: Int) -> Place? {
+      places.first { $0.id == id }
     }
   }
 }
