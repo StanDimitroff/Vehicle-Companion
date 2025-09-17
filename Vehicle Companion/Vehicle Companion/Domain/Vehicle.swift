@@ -35,4 +35,14 @@ class Vehicle {
     self.vin = vin
     self.fuelType = fuelType
   }
+
+  init() {
+    self.id = UUID()
+    self.nickName = ""
+    self.make = ""
+    self.model = ""
+    self.year = 0
+    self.vin = ""
+    self.fuelType = ""
+  }
 }

@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftUICore
+import SwiftData
 
 extension VehiclesListView {
 
@@ -14,12 +15,23 @@ extension VehiclesListView {
   @MainActor
   final class ViewModel {
 
+    private var context: ModelContext
     private(set) var vehicles: [VehicleListPresentationModel] = []
 
-    func loadVehicles() {
-      let storedVehicles: [Vehicle] = []
+    private(set) var loadError: Error?
 
-      self.vehicles = storedVehicles.toPresentationModels()
+    init(context: ModelContext) {
+      self.context = context
+    }
+
+    func loadVehicles() {
+      do {
+        let descriptor = FetchDescriptor<Vehicle>()
+        let storedVehicles = try context.fetch(descriptor)
+        self.vehicles = storedVehicles.toPresentationModels()
+      } catch {
+        loadError = error
+      }
     }
   }
 }

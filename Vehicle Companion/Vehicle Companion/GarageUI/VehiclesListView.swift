@@ -11,22 +11,44 @@ struct VehiclesListView: View {
 
   private let viewModel: VehiclesListView.ViewModel
 
+  @State private var showAddEditVehicleSheet = false
+
+  @Environment(\.modelContext) private var context
+
   init(viewModel: VehiclesListView.ViewModel) {
     self.viewModel = viewModel
   }
 
   var body: some View {
-    List(viewModel.vehicles, id: \.id) { vehicle in
-      VehicleListRow(
-        photo: vehicle.photo,
-        nickName: vehicle.nickName,
-        make: vehicle.make,
-        model: vehicle.model,
-        year: vehicle.year
-      )
+    NavigationStack {
+      List(viewModel.vehicles, id: \.id) { vehicle in
+        VehicleListRow(
+          photo: vehicle.photo,
+          nickName: vehicle.nickName,
+          make: vehicle.make,
+          model: vehicle.model,
+          year: vehicle.year
+        )
+      }
+      .listStyle(.plain)
+      .onAppear(perform: viewModel.loadVehicles)
+      .sheet(isPresented: $showAddEditVehicleSheet) {
+        AddEditVehicleView(
+          viewModel: .init(context: context, vehicle: .init(), vehicleDidSave: {
+            showAddEditVehicleSheet.toggle()
+            viewModel.loadVehicles()
+          })
+        )
+      }
+      .navigationTitle("Garage")
+      .navigationBarTitleDisplayMode(.inline)
+      .toolbarBackground(.visible, for: .navigationBar)
+      .toolbar {
+        Button(action: { showAddEditVehicleSheet.toggle() }) {
+          Image(systemName: "plus")
+        }
+      }
     }
-    .listStyle(.plain)
-    .onAppear(perform: viewModel.loadVehicles)
   }
 }
 
@@ -40,10 +62,14 @@ private struct VehicleListRow: View {
   var body: some View {
     HStack {
       VStack(alignment: .leading) {
-        Text(make)
-          .font(.headline)
-        Text(model)
-          .font(.subheadline)
+        Text(nickName)
+            .font(.headline)
+        HStack {
+          Text(make)
+            .font(.subheadline)
+          Text(model)
+            .font(.subheadline)
+        }
         Text(year)
           .font(.subheadline)
       }

@@ -24,11 +24,8 @@ struct AddEditVehicleView: View {
         .keyboardType(.numberPad)
       TextField("VIN", text: $viewModel.vin)
       TextField("Fuel Type", text: $viewModel.fuelType)
-    }
-    .toolbar {
-      Button("Save") {
-        
-      }
+
+      Button("Save", action: viewModel.addVehicle)
     }
   }
 }
