@@ -39,6 +39,9 @@ struct PlacesListView: View {
       .task {
         await viewModel.loadPlaces()
       }
+      .navigationTitle("Places")
+      .navigationBarTitleDisplayMode(.inline)
+      .toolbarBackground(.visible, for: .navigationBar)
     }
   }
 

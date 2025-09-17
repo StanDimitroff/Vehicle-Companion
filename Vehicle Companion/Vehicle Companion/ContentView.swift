@@ -8,17 +8,29 @@
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+
+  @Environment(\.modelContext) private var context
+
+  private let placesService: PlacesService = RemotePlacesService(
+    baseURL: URL(string: "https://api2.roadtrippers.com/api/v2")!,
+    client: AlamofireHTTPClient()
+  )
+
+  var body: some View {
+    TabView {
+      VehiclesListView(viewModel: .init(context: context))
+        .tabItem {
+          Label("Garage", systemImage: "house")
         }
-        .padding()
+
+      PlacesListView(viewModel: .init(placesService: placesService))
+        .tabItem {
+          Label("Places", systemImage: "location")
+        }
     }
+  }
 }
 
 #Preview {
-    ContentView()
+  ContentView()
 }

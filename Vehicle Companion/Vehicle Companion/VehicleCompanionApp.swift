@@ -6,18 +6,14 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct VehicleCompanionApp: App {
-
-  private let placesService: PlacesService = RemotePlacesService(
-    baseURL: URL(string: "https://api2.roadtrippers.com/api/v2")!,
-    client: AlamofireHTTPClient()
-  )
-
   var body: some Scene {
     WindowGroup {
-      PlacesListView(viewModel: .init(placesService: placesService))
+      ContentView()
     }
+    .modelContainer(for: Vehicle.self)
   }
 }
