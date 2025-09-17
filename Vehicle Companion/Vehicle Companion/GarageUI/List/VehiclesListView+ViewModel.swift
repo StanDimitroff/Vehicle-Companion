@@ -16,7 +16,10 @@ extension VehiclesListView {
   final class ViewModel {
 
     private var context: ModelContext
-    private(set) var vehicles: [VehicleListPresentationModel] = []
+
+    @ObservationIgnored
+    private var vehicles: [Vehicle] = []
+    private(set) var listVehicles: [VehicleListPresentationModel] = []
 
     private(set) var loadError: Error?
 
@@ -28,10 +31,15 @@ extension VehiclesListView {
       do {
         let descriptor = FetchDescriptor<Vehicle>()
         let storedVehicles = try context.fetch(descriptor)
-        self.vehicles = storedVehicles.toPresentationModels()
+        self.vehicles = storedVehicles
+        self.listVehicles = storedVehicles.toPresentationModels()
       } catch {
         loadError = error
       }
+    }
+
+    func vehicle(with id: UUID) -> Vehicle? {
+      vehicles.first { $0.id == id }
     }
   }
 }

@@ -21,14 +21,16 @@ struct VehiclesListView: View {
 
   var body: some View {
     NavigationStack {
-      List(viewModel.vehicles, id: \.id) { vehicle in
-        VehicleListRow(
-          photo: vehicle.photo,
-          nickName: vehicle.nickName,
-          make: vehicle.make,
-          model: vehicle.model,
-          year: vehicle.year
-        )
+      List(viewModel.listVehicles) { vehicle in
+        NavigationLink(value: viewModel.vehicle(with: vehicle.id)) {
+          VehicleListRow(
+            photo: vehicle.photo,
+            nickName: vehicle.nickName,
+            make: vehicle.make,
+            model: vehicle.model,
+            year: vehicle.year
+          )
+        }
       }
       .listStyle(.plain)
       .onAppear(perform: viewModel.loadVehicles)
@@ -47,6 +49,9 @@ struct VehiclesListView: View {
         Button(action: { showAddEditVehicleSheet.toggle() }) {
           Image(systemName: "plus")
         }
+      }
+      .navigationDestination(for: Vehicle.self) { vehicle in
+        VehicleDetailsView(viewModel: .init(vehicle: vehicle))
       }
     }
   }

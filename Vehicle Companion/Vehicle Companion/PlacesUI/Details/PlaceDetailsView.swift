@@ -9,9 +9,9 @@ import SwiftUI
 
 struct PlaceDetailsView: View {
 
-  private let viewModel: PlaceDetailsView.ViewModel
+  private let viewModel: ViewModel
 
-  init(viewModel: PlaceDetailsView.ViewModel) {
+  init(viewModel: ViewModel) {
     self.viewModel = viewModel
   }
 

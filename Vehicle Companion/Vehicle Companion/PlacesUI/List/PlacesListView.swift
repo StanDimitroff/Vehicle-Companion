@@ -9,24 +9,22 @@ import SwiftUI
 
 struct PlacesListView: View {
 
-  private let viewModel: PlacesListView.ViewModel
+  private let viewModel: ViewModel
 
-  init(viewModel: PlacesListView.ViewModel) {
+  init(viewModel: ViewModel) {
     self.viewModel = viewModel
   }
 
   var body: some View {
     NavigationStack {
-      List {
-        ForEach(viewModel.listPlaces, id: \.id) { place in
-          NavigationLink(value: viewModel.place(with: place.id)!) {
-            PlaceListRow(
-              iconURL: place.iconURL,
-              name: place.name,
-              categoryName: place.categoryName,
-              rating: place.rating
-            )
-          }
+      List(viewModel.listPlaces) { place in
+        NavigationLink(value: viewModel.place(with: place.id)) {
+          PlaceListRow(
+            iconURL: place.iconURL,
+            name: place.name,
+            categoryName: place.categoryName,
+            rating: place.rating
+          )
         }
       }
       .navigationDestination(for: Place.self) { place in
