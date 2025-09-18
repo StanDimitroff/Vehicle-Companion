@@ -9,8 +9,6 @@ import SwiftUI
 
 struct ContentView: View {
 
-  @Environment(\.modelContext) private var context
-
   private let placesService: PlacesService = RemotePlacesService(
     baseURL: URL(string: "https://api2.roadtrippers.com/api/v2")!,
     client: AlamofireHTTPClient()
@@ -18,7 +16,7 @@ struct ContentView: View {
 
   var body: some View {
     TabView {
-      VehiclesListView(viewModel: .init(context: context))
+      GarageTabView()
         .tabItem {
           Label("Garage", systemImage: "house")
         }
@@ -29,8 +27,4 @@ struct ContentView: View {
         }
     }
   }
-}
-
-#Preview {
-  ContentView()
 }
