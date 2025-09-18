@@ -112,9 +112,13 @@ private struct PlaceListRow: View {
 
   var body: some View {
     HStack {
-      AsyncImage(url: iconURL)
-        .frame(width: 70, height: 70)
-        .clipShape(Circle())
+      AsyncImage(url: iconURL) { image in
+        image.resizable()
+      } placeholder: {
+        ProgressView()
+      }
+      .frame(width: 70, height: 70)
+      .clipShape(Circle())
 
       VStack(alignment: .leading) {
         Text(name)

@@ -10,6 +10,12 @@ import SwiftData
 
 @main
 struct VehicleCompanionApp: App {
+
+  init() {
+    URLCache.shared.memoryCapacity = 10_000_000
+    URLCache.shared.diskCapacity = 1_000_000_000
+  }
+
   var body: some Scene {
     WindowGroup {
       ContentView()
