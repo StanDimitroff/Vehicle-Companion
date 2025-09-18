@@ -9,11 +9,6 @@ import SwiftUI
 
 struct ContentView: View {
 
-  private let placesService: PlacesService = RemotePlacesService(
-    baseURL: URL(string: "https://api2.roadtrippers.com/api/v2")!,
-    client: AlamofireHTTPClient()
-  )
-
   var body: some View {
     TabView {
       GarageTabView()
@@ -21,7 +16,7 @@ struct ContentView: View {
           Label("Garage", systemImage: "house")
         }
 
-      PlacesListView(viewModel: .init(placesService: placesService))
+      PlacesTabView()
         .tabItem {
           Label("Places", systemImage: "location")
         }

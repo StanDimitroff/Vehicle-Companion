@@ -16,30 +16,22 @@ struct PlacesListView: View {
   }
 
   var body: some View {
-    NavigationStack {
-      List(viewModel.listPlaces) { place in
-        NavigationLink(value: viewModel.place(with: place.id)) {
-          PlaceListRow(
-            iconURL: place.iconURL,
-            name: place.name,
-            categoryName: place.categoryName,
-            rating: place.rating
-          )
-        }
+    List(viewModel.listPlaces) { place in
+      NavigationLink(value: viewModel.place(with: place.id)) {
+        PlaceListRow(
+          iconURL: place.iconURL,
+          name: place.name,
+          categoryName: place.categoryName,
+          rating: place.rating
+        )
       }
-      .navigationDestination(for: Place.self) { place in
-        PlaceDetailsView(viewModel: .init(place: place))
-      }
-      .listStyle(.plain)
-      .refreshable {
-        await viewModel.loadPlaces()
-      }
-      .task {
-        await viewModel.loadPlaces()
-      }
-      .navigationTitle("Places")
-      .navigationBarTitleDisplayMode(.inline)
-      .toolbarBackground(.visible, for: .navigationBar)
+    }
+    .listStyle(.plain)
+    .refreshable {
+      await viewModel.loadPlaces()
+    }
+    .task {
+      await viewModel.loadPlaces()
     }
   }
 
@@ -131,8 +123,3 @@ private struct PlaceListRow: View {
     }
   }
 }
-
-//#Preview {
-//  PlacesListView()
-//}
-
