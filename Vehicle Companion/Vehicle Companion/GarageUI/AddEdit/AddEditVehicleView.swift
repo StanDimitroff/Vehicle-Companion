@@ -25,11 +25,7 @@ struct AddEditVehicleView: View {
       TextField("VIN", text: $viewModel.vin)
       TextField("Fuel Type", text: $viewModel.fuelType)
 
-      Button("Save", action: viewModel.addVehicle)
+      Button("Save", action: viewModel.saveVehicle)
     }
   }
 }
-
-//#Preview {
-//  AddEditVehicleView()
-//}

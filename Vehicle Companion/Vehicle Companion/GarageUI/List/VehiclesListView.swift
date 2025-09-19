@@ -29,6 +29,7 @@ struct VehiclesListView: View {
     }
     .listStyle(.plain)
     .onAppear(perform: viewModel.loadVehicles)
+    .refreshable(action: viewModel.loadVehicles)
   }
 }
 
