@@ -20,6 +20,6 @@ struct VehicleCompanionApp: App {
     WindowGroup {
       ContentView()
     }
-    .modelContainer(for: Vehicle.self)
+    .modelContainer(for: [Vehicle.self, LocalPlace.self])
   }
 }

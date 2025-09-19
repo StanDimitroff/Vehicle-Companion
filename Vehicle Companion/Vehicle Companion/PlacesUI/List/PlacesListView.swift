@@ -16,19 +16,8 @@ struct PlacesListView: View {
   }
 
   var body: some View {
-    List(viewModel.listPlaces) { place in
-      NavigationLink(value: viewModel.place(with: place.id)) {
-        PlaceListRow(
-          iconURL: place.iconURL,
-          name: place.name,
-          categoryName: place.categoryName,
-          rating: place.rating
-        )
-      }
-    }
-    .listStyle(.plain)
-    .refreshable {
-      await viewModel.loadPlaces()
+    ZStack {
+      contenView()
     }
     .task {
       await viewModel.loadPlaces()
@@ -44,8 +33,8 @@ struct PlacesListView: View {
       if isEmpty {
         EmptyListView()
       } else {
-        List(viewModel.listPlaces, id: \.id) { place in
-          NavigationLink(value: viewModel.place(with: place.id)!) {
+        List(viewModel.listPlaces) { place in
+          NavigationLink(value: viewModel.place(with: place.id)) {
             PlaceListRow(
               iconURL: place.iconURL,
               name: place.name,
@@ -55,9 +44,6 @@ struct PlacesListView: View {
           }
         }
         .listStyle(.plain)
-        .navigationDestination(for: Place.self) { place in
-          PlaceDetailsView(viewModel: .init(place: place))
-        }
         .refreshable {
           await viewModel.loadPlaces()
         }

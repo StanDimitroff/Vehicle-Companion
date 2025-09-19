@@ -32,7 +32,3 @@ struct VehicleDetailsView: View {
     }
   }
 }
-
-//#Preview {
-//    VehicleDetailsView()
-//}

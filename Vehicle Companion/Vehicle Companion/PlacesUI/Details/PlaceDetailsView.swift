@@ -16,26 +16,30 @@ struct PlaceDetailsView: View {
   }
 
   var body: some View {
-    if let details = viewModel.placeDetails {
-      VStack {
-        Text(details.name)
-          .font(.headline)
-        Text(details.categoryName)
-          .font(.subheadline)
-        Text(details.rating)
-          .font(.subheadline)
+    ZStack {
+      if let details = viewModel.placeDetails {
+        VStack {
+          Text(details.name)
+            .font(.headline)
+          Text(details.categoryName)
+            .font(.subheadline)
+          Text(details.rating)
+            .font(.subheadline)
 
-        Spacer()
+          Spacer()
 
-        Link("Open in Browser", destination: details.browserURL)
-          .font(.body)
-          .foregroundColor(.blue)
-          .padding(.bottom)
+          Link("Open in Browser", destination: details.browserURL)
+            .font(.body)
+            .foregroundColor(.blue)
+            .padding(.bottom)
+        }
+        .toolbar {
+          Button(action: viewModel.toggleFavouritePlace) {
+            Image(systemName: details.isFavorite ? "heart.fill" : "heart")
+          }
+        }
       }
     }
+    .onAppear(perform: viewModel.loadSavedPlace)
   }
 }
-
-//#Preview {
-//  PlaceDetailsView()
-//}

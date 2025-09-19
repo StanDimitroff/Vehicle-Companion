@@ -14,6 +14,8 @@ struct PlacesTabView: View {
     client: AlamofireHTTPClient()
   )
 
+  @Environment(\.modelContext) private var context
+
   var body: some View {
     NavigationStack {
       PlacesListView(viewModel: .init(placesService: placesService))
@@ -21,12 +23,8 @@ struct PlacesTabView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.visible, for: .navigationBar)
         .navigationDestination(for: Place.self) { place in
-          PlaceDetailsView(viewModel: .init(place: place))
+          PlaceDetailsView(viewModel: .init(place: place, context: context))
         }
     }
   }
-}
-
-#Preview {
-  PlacesTabView()
 }
