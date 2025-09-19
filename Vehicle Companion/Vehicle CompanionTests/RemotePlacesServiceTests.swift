@@ -80,6 +80,7 @@ final class RemotePlacesServiceTests: XCTestCase {
     let place1 = makePlace(
       name: "Test name1",
       imageURL: URL(string: "http://url1.com")!,
+      browserURL: URL(string: "http://browserurl1.com")!,
       rating: 4.5,
       location: .init(latitude: -84.537554, longitude: 39.109992)
     )
@@ -87,6 +88,7 @@ final class RemotePlacesServiceTests: XCTestCase {
     let place2 = makePlace(
       name: "Test name2",
       imageURL: URL(string: "http://url2.com")!,
+      browserURL: URL(string: "http://browserurl2.com")!,
       rating: 2.8,
       location: .init(latitude: -84.51238125726067, longitude: 39.10152002859911)
     )
@@ -122,6 +124,7 @@ final class RemotePlacesServiceTests: XCTestCase {
   private func makePlace(
     name: String,
     imageURL: URL,
+    browserURL: URL,
     rating: Float,
     location: Place.Location
   ) -> (model: Place, json: [String: Any]) {
@@ -129,6 +132,7 @@ final class RemotePlacesServiceTests: XCTestCase {
       id: UUID().hashValue,
       name: name,
       imageURL: imageURL,
+      browserURL: browserURL,
       rating: rating,
       categoryName: "Outdoors & Recreation",
       location: location
@@ -140,7 +144,8 @@ final class RemotePlacesServiceTests: XCTestCase {
       "loc": [place.location.latitude, place.location.longitude],
       "v_320x320_url": place.imageURL.absoluteString,
       "primary_category_display_name": place.categoryName,
-      "rating": place.rating
+      "rating": place.rating,
+      "url": place.browserURL.absoluteString
     ]
 
     return (place, json.compactMapValues { $0 })
